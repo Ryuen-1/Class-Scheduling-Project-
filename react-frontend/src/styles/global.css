@@ -1,0 +1,662 @@
+/* Global Reset - Exactly from original */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  min-height: 100vh;
+  background: var(--app-bg-color);
+  font-size: clamp(14px, 0.65vw + 12px, 16px);
+}
+
+:root {
+  /* strict 3-color theme */
+  --base-bg: #F5F5F5; /* smoke white */
+  --primary: #0D1A63; /* sidebar/header blue */
+  --primary-dark: #0D1A63;
+  --accent: #f97316; /* orange */
+  --muted-border: #D2C1B6;
+  --card-bg: #F5F5F5;
+
+  --app-bg-color: #F5F5F5;
+  --layout-max-width: 1280px;
+  --layout-gutter: clamp(16px, 3vw, 40px);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--app-bg-color);
+  min-height: 100vh;
+  color: #334155;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--app-bg-color);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* Override inline white backgrounds to use card bg variable (covers many inline styles) */
+[style*="background: white"],
+[style*="background:white"],
+[style*="background: 'white'"],
+[style*="background:'white'"],
+[style*="background: \"white\""],
+[style*="background:\"white\""],
+[style*="background: #fff"],
+[style*="background:#fff"],
+[style*="background: '#fff'"],
+[style*="background:'#fff'"],
+[style*="background: #ffffff"],
+[style*="background:#ffffff"],
+[style*="background: '#ffffff'"],
+[style*="background:'#ffffff'"] {
+  background: var(--card-bg) !important;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
+
+::-moz-selection {
+  background: rgba(249, 115, 22, 0.3);
+  color: #fff;
+}
+
+/* Admin Layout Structure - FIXED: Remove gray background */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: transparent; /* Changed from #f3f4f6 */
+}
+
+/* Main Container for Admin Pages - FIXED: Remove gray background */
+.main-container {
+  flex: 1;
+  overflow-y: auto;
+  background: transparent; /* Changed from #f9fafb */
+}
+
+/* Dashboard Container */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  background: var(--app-bg-color);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.main-content.full-width {
+  width: 100%;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+  padding: 30px;
+  background: transparent;
+  min-height: calc(100vh - 80px);
+  overflow-y: auto;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+
+.dashboard-content.responsive-shell {
+  width: min(var(--layout-max-width), 100%);
+  margin: 0 auto;
+  padding: clamp(20px, 2.5vw, 40px);
+}
+
+@media (min-width: 1600px) {
+  .dashboard-content.responsive-shell {
+    width: min(1600px, 95%);
+  }
+}
+
+/* Mobile marginTop adjustment */
+@media (max-width: 768px) {
+  .dashboard-content[style*="marginTop"] {
+    margin-top: 80px !important;
+  }
+}
+
+/* Welcome Section */
+.welcome-section {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+  border-left: 5px solid var(--primary-dark);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.welcome-section:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.welcome-section h2 {
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.welcome-section p {
+  color: #64748b;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+/* Back Button */
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:active {
+  transform: scale(0.95);
+}
+
+.back-button:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Global Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Utility Classes for Animations */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.fade-in-down {
+  animation: fadeInDown 0.5s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Smooth transitions for interactive elements */
+button, a, input, select, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Disabled state styling */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE FIRST APPROACH
+   ============================================ */
+
+/* Tablet and below (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .welcome-section {
+    padding: 20px;
+  }
+
+  .welcome-section h2 {
+    font-size: 24px;
+  }
+}
+
+/* Mobile Landscape and below (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Dashboard Container - Stack sidebar and content */
+  .dashboard-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .dashboard-content {
+    padding: 15px;
+    min-height: auto;
+  }
+
+  .welcome-section {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .welcome-section h2 {
+    font-size: 22px;
+  }
+
+  .welcome-section p {
+    font-size: 14px;
+  }
+
+  /* Admin Layout Responsive */
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  /* Main Content adjustments */
+  .main-content {
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Tables - Make scrollable on mobile */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Forms - Stack inputs */
+  .form-row {
+    flex-direction: column !important;
+    gap: 15px !important;
+  }
+
+  /* Buttons - Full width on mobile */
+  button {
+    min-height: 44px; /* Touch-friendly size */
+    min-width: 44px;
+  }
+
+  /* Cards - Full width */
+  .card, [class*="card"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Mobile Portrait (max-width: 480px) */
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 10px;
+  }
+
+  .welcome-section {
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .welcome-section h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .welcome-section p {
+    font-size: 13px;
+  }
+
+  /* Smaller font sizes for mobile */
+  h1 { font-size: 24px !important; }
+  h2 { font-size: 20px !important; }
+  h3 { font-size: 18px !important; }
+  h4 { font-size: 16px !important; }
+
+  /* Inputs - Larger touch targets */
+  input, select, textarea {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+    padding: 12px !important;
+    min-height: 44px;
+  }
+
+  /* Buttons - Larger and full width */
+  button {
+    padding: 12px 20px !important;
+    font-size: 16px !important;
+    min-height: 44px;
+  }
+
+  /* Spacing adjustments */
+  .gap-20 { gap: 10px !important; }
+  .gap-30 { gap: 15px !important; }
+  .margin-30 { margin: 15px !important; }
+  .padding-30 { padding: 15px !important; }
+}
+
+/* Extra Small Devices (max-width: 360px) */
+@media (max-width: 360px) {
+  .dashboard-content {
+    padding: 8px;
+  }
+
+  .welcome-section {
+    padding: 12px;
+  }
+
+  .welcome-section h2 {
+    font-size: 18px;
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  *:hover {
+    transform: none !important;
+  }
+
+  /* Larger touch targets */
+  a, button, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better spacing for touch */
+  .menu-item, .nav-item {
+    padding: 15px !important;
+  }
+}
+
+/* Landscape Orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .dashboard-container {
+    flex-direction: row;
+  }
+
+  .main-content {
+    padding: 10px;
+  }
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+  table {
+    font-size: 14px;
+  }
+
+  th, td {
+    padding: 8px 4px !important;
+    font-size: 12px;
+  }
+
+  /* Stack table headers on very small screens */
+  @media (max-width: 480px) {
+    table, thead, tbody, th, td, tr {
+      display: block;
+    }
+
+    thead tr {
+      position: absolute;
+      top: -9999px;
+      left: -9999px;
+    }
+
+    tr {
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: white;
+    }
+
+    td {
+      border: none;
+      position: relative;
+      padding-left: 50% !important;
+      text-align: left;
+    }
+
+    td:before {
+      content: attr(data-label);
+      position: absolute;
+      left: 6px;
+      width: 45%;
+      padding-right: 10px;
+      white-space: nowrap;
+      font-weight: bold;
+      color: #0D1A63;
+    }
+  }
+}
+
+/* Responsive Forms */
+@media (max-width: 768px) {
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}
+
+/* Responsive Cards and Grids */
+@media (max-width: 768px) {
+  .stats-grid,
+  .card-grid,
+  [class*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 15px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Responsive Modals and Popups */
+@media (max-width: 768px) {
+  .modal-content,
+  .popup-content {
+    width: 95% !important;
+    max-width: 95% !important;
+    margin: 10px !important;
+    padding: 20px !important;
+  }
+}
+
+/* Responsive Sidebar adjustments */
+@media (max-width: 768px) {
+  .dashboard-container {
+    position: relative;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
